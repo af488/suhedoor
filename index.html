@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suhedoor TV</title>
+<meta name="theme-color" content="#eef1f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Suhedoor TV">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css?v=1.0.0">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM8 21h8M9 2l3 4 3-4"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M15.5 15.5 20 20"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5l1.6 2.6 3-.6.9 2.9 2.8 1.3-1 2.8 1.6 2.6-2.6 1.6.3 3-3 .4-1.4 2.7-2.8-1.2-2.8 1.2-1.4-2.7-3-.4.3-3L2.8 14l1.6-2.6-1-2.8 2.8-1.3.9-2.9 3 .6z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 4l-8 8 8 8"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M8 8h12v12H8zM4 16V4h12"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 6h14M5 12h14M5 18h14"/></symbol>
+</svg>
+
+<div id="app">
+  <section class="scr show" id="scrChannels">
+    <div class="content" id="chScroll">
+      <header class="hd"><div class="mark"><svg><use href="#i-play"/></svg></div><h1>Suhedoor TV</h1></header>
+      <div id="cont"></div>
+      <div id="liveStrip"></div>
+      <div class="chips" id="chips"></div>
+      <div class="list vl" id="chList"></div>
+      <div class="empty" id="chEmpty"></div>
+    </div>
+  </section>
+
+  <section class="scr" id="scrLive">
+    <div class="content" id="liveScroll">
+      <header class="hd"><h1>Live sports</h1></header>
+      <div class="hint" id="liveStatus"></div>
+      <div id="liveList"></div>
+    </div>
+  </section>
+
+  <section class="scr" id="scrSearch">
+    <div class="content" id="srScroll">
+      <header class="hd"><h1>Search</h1></header>
+      <label class="sbox"><svg><use href="#i-search"/></svg><input id="srInput" type="search" placeholder="Channel name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+      <div class="list vl" id="srList"></div>
+      <div class="empty" id="srEmpty"></div>
+    </div>
+  </section>
+
+  <section class="scr" id="scrSettings">
+    <div class="content" id="setScroll">
+      <header class="hd"><h1>Settings</h1></header>
+      <div id="setBody"></div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="Channels"><svg><use href="#i-tv"/></svg>Channels</button>
+    <button class="tab" data-tab="Live"><svg><use href="#i-live"/></svg>Live<span class="badge" id="liveBadge"></span></button>
+    <button class="tab" data-tab="Search"><svg><use href="#i-search"/></svg>Search</button>
+    <button class="tab" data-tab="Settings"><svg><use href="#i-gear"/></svg>Settings</button>
+  </nav>
+</div>
+
+<section id="player" class="off">
+  <div class="vid" id="vbox">
+    <video id="video" playsinline webkit-playsinline preload="auto"></video>
+    <div class="pmsg" id="pMsg"></div>
+    <div class="ov" id="ov">
+      <button class="ovb back" id="pBack" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+      <span class="livebadge" id="pLive">LIVE</span>
+      <button class="ovb prev" id="pPrev" aria-label="Previous channel">CH −</button>
+      <button class="ovb next" id="pNext" aria-label="Next channel">CH +</button>
+      <button class="ovb lst" id="pList" aria-label="Channel list"><svg><use href="#i-list"/></svg></button>
+      <button class="ovb full" id="pFull" aria-label="Full screen"><svg><use href="#i-full"/></svg></button>
+    </div>
+  </div>
+  <div class="pbody" id="pBody">
+    <div class="pinfo">
+      <h2><span id="pNum"></span><b id="pName"></b></h2>
+      <div class="meta" id="pMeta"></div>
+      <div class="pst" id="pState"></div>
+    </div>
+    <div class="acts">
+      <button class="act" id="aFav"><svg><use href="#i-star"/></svg><span>Favourite</span></button>
+      <button class="act" id="aRe"><svg><use href="#i-redo"/></svg><span>Restart</span></button>
+      <button class="act" id="aCopy"><svg><use href="#i-copy"/></svg><span>Other copy</span></button>
+      <button class="act" id="aFull"><svg><use href="#i-full"/></svg><span>Full screen</span></button>
+    </div>
+    <div class="secl" id="pMoreT"></div>
+    <div class="pmore" id="pMoreScroll"><div class="list vl" id="pMore"></div></div>
+  </div>
+</section>
+
+<div id="splash" class="off">
+  <div class="sp-in">
+    <div class="sph" id="spPh"><div class="im"><img id="spImg" alt=""><div class="meme t" id="memeT"></div><div class="meme b" id="memeB"></div></div></div>
+    <div class="spt"><div class="mark"><svg><use href="#i-play"/></svg></div>Suhedoor TV</div>
+    <div class="sps" id="spSub">Free TV on your phone</div>
+    <div class="ld"><i></i></div>
+  </div>
+  <div class="skip">Tap to skip</div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
